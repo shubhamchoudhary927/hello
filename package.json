@@ -1,0 +1,18 @@
+{
+  "name": "microfrontend",
+  "private": true,
+  "workspaces": [
+    "parentapp",
+    "childapp1",
+    "childapp2"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm:dev:child1\" \"npm:dev:child2\" \"npm:dev:parent\"",
+    "dev:parent": "cd parentapp && npm run start",
+    "dev:child1": "cd childapp1 && npm run start",
+    "dev:child2": "cd childapp2 && npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
